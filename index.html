@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Vida em Missões</title>
+</head>
+<body>
+  <header class="top">
+    <div class="title">
+      <h1>Vida em Missões</h1>
+      <div class="sub">5 missões. 4+ = dia vitorioso.</div>
+    </div>
+    <button id="btnResetDay" class="ghost" title="Zerar marcações de hoje">↺ Hoje</button>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="row">
+        <div class="kpi">
+          <div class="kpi-label">Hoje</div>
+          <div class="kpi-value"><span id="todayScore">0</span>/5</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Status</div>
+          <div class="kpi-value" id="todayStatus">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Streak</div>
+          <div class="kpi-value"><span id="streak">0</span> 🔥</div>
+        </div>
+      </div>
+
+      <div class="progress">
+        <div class="bar" id="bar"></div>
+      </div>
+
+      <div class="row small">
+        <div>Semana: <strong id="weekPoints">0</strong>/35</div>
+        <div>Rank: <strong id="rank">C</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Missões de Hoje</h2>
+      <div class="missions" id="missions"></div>
+      <div class="row small">
+        <label class="toggle">
+          <input type="checkbox" id="soundToggle" />
+          <span>Som</span>
+        </label>
+        <label class="toggle">
+          <input type="checkbox" id="hapticsToggle" checked />
+          <span>Vibração</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Boss da Semana</h2>
+      <div class="boss">
+        <select id="bossSelect" class="select">
+          <option value="limpo7">7 dias limpo</option>
+          <option value="treino3">3 treinos na semana</option>
+          <option value="estudo5">5 blocos de estudo</option>
+          <option value="dormir5">Dormir cedo 5 dias</option>
+        </select>
+        <div class="bossline">
+          Progresso: <strong id="bossProg">0</strong> / <strong id="bossGoal">7</strong>
+        </div>
+        <div class="bossline small" id="bossHint"></div>
+      </div>
+      <button id="btnNewWeek" class="ghost" title="Começar nova semana (zera pontos semanais e boss)">⟲ Nova semana</button>
+    </section>
+
+    <section class="card">
+      <h2>Config</h2>
+      <div class="row small">
+        <div class="field">
+          <label>Limite de celular (h)</label>
+          <input id="phoneLimit" type="number" min="0" step="0.5" value="3" />
+        </div>
+        <div class="field">
+          <label>Treino mínimo (min)</label>
+          <input id="trainMin" type="number" min="10" step="5" value="20" />
+        </div>
+      </div>
+      <div class="small muted">
+        Dados ficam no seu aparelho (offline). Se você apagar o Safari/dados do site, perde o histórico.
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="small muted">Feito para aderir 90 dias. Simples. Competitivo. Sem desculpa.</div>
+  </footer>
+
+  <audio id="sfxDone" preload="auto">
+    <source src="sfx/done.wav" type="audio/wav">
+  </audio>
+  <audio id="sfxLevel" preload="auto">
+    <source src="sfx/level.wav" type="audio/wav">
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
